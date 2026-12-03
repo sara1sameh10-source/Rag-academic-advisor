@@ -1,48 +1,61 @@
-# RAG Academic Advisor
+# 🎓 RAG Academic Advisor
 
-An AI-powered web application that helps university students find accurate academic information in **Arabic** and **English** using **Retrieval-Augmented Generation (RAG)** grounded in official PDF documents uploaded by an Admin, with source citations (document name and page number).
+An AI-powered Arabic/English academic assistant built for the **Faculty of Computers and Artificial Intelligence (AI & CS Departments)** using **Retrieval-Augmented Generation (RAG)** to answer student questions grounded in official university PDF documents with page citations.
 
-## Overview
-Academic regulations, course prerequisites, credit hours, and study plans are spread across multiple PDF files. **RAG Academic Advisor** retrieves relevant sections from official documents and generates grounded answers—explicitly stating when information is unavailable rather than guessing.
+## 📌 Project Overview
+University regulations, course prerequisites, credit hours, and study plans are distributed across multiple PDF files. **RAG Academic Advisor** retrieves the most relevant sections from official documents and generates accurate Arabic responses backed by document and page references—explicitly stating when information is unavailable rather than guessing.
 
-## Key Features
-- **Bilingual Q&A:** Supports questions and answers in Arabic and English.
-- **Grounded Answers & Citations:** Provides document name, page number, and supporting context for answers.
-- **Role-Based Access (RBAC):**
-  - **Student:** Register, log in/out, submit academic questions, view answers with sources, and maintain temporary session context.
-  - **Admin:** Log in, upload, view, replace, and delete PDF documents, and track processing status (`processing`, `ready`, `failed`).
-- **Privacy-First Session Context:** Conversation history is not stored permanently; active session context is kept temporarily in memory.
+### ✨ Core Features (MVP v1.0)
+- **Arabic RTL Chat Interface:** Clean, responsive conversational UI supporting Arabic and English academic terminology.
+- **Department-Based Retrieval:** Supports **Artificial Intelligence (AI)** and **Computer Science (CS)** departments alongside shared faculty documents.
+- **Grounded Answers & Citations:** Every answer returns the supporting document name and page number.
+- **Hallucination Control:** Refuses to invent regulations when retrieved evidence is insufficient.
+- **Privacy-First:** No permanent chat history or user tracking in the MVP.
 
-## System Architecture
-Layered client-server architecture with a modular backend exposing a REST API:
-- **Presentation Layer:** Student / Admin Web UI in the browser.
-- **Application Layer:** Application API, Authentication & RBAC, Document Management, PDF Ingestion Pipeline, RAG Question Answering, Semantic Retriever, and Session Context Manager.
-- **Data Layer:** PostgreSQL with `pgvector` (Metadata Store + Vector Index) and File Storage (original PDF files).
-- **External AI Services (HTTPS):** Bilingual Embedding Model and LLM Answer Generation.
+## 🏗️ System Architecture & Tech Stack
+- **Frontend:** HTML5, CSS3 (RTL), Vanilla JavaScript (Fetch API)
+- **Backend:** Python 3.10+, FastAPI, Uvicorn
+- **Database & Vector Search:** PostgreSQL + `pgvector` + SQLAlchemy
+- **PDF & AI Pipeline:** PyMuPDF (`fitz`), Multilingual Sentence Transformers, Gemini / OpenAI API
+- **Deployment & Version Control:** Docker, Git & GitHub
 
-## Tech Stack
-- **Frontend:** React / HTML, CSS, JavaScript
-- **Backend:** Python + FastAPI
-- **Database & Vector Search:** PostgreSQL + `pgvector`
-- **Containerization:** Docker
-- **AI Services:** Cloud Bilingual Embedding API & LLM API
+## 📂 Repository Structure
+    Rag-academic-advisor/
+    ├── backend/
+    │   ├── main.py              # FastAPI app initialization & CORS
+    │   ├── database.py          # PostgreSQL + pgvector connection
+    │   ├── models.py            # SQLAlchemy models
+    │   ├── schemas.py           # Pydantic request/response schemas
+    │   ├── chat.py              # POST /chat & GET /health endpoints
+    │   ├── rag.py               # Vector search & LLM prompt orchestration
+    │   ├── ingestion.py         # Offline script to extract, chunk & embed PDFs
+    │   ├── requirements.txt     # Python dependencies
+    │   └── .env.example         # Environment variables template
+    ├── frontend/
+    │   ├── index.html           # Main Arabic RTL chat page
+    │   ├── style.css            # Responsive RTL styling
+    │   └── app.js               # Department selector & Fetch API integration
+    ├── data/
+    │   └── pdfs/                # Official AI, CS & shared faculty PDF documents
+    ├── docs/                    # Software architecture, SRS, UML diagrams & final documentation
+    ├── docker-compose.yml       # PostgreSQL (pgvector) + Backend container setup
+    └── README.md
 
-## Project Structure
-text
-Rag-academic-advisor/
-├── docs/
-│   ├── architecture/
-│   └── analysis-design/
-├── backend/
-├── frontend/
-└── README.md
+## 🚀 How to Run the Project
+1. **Start Database:** Run PostgreSQL with `pgvector` enabled (`docker-compose up -d`).
+2. **Setup Backend:**
+   - `cd backend`
+   - `python -m venv venv`
+   - `pip install -r requirements.txt`
+   - Copy `.env.example` to `.env` and add `DATABASE_URL` and `LLM_API_KEY`.
+3. **Ingest PDFs:** Put official PDFs in `data/pdfs/` and run `python ingestion.py`.
+4. **Run Server:** `uvicorn main:app --reload` (API runs on `http://127.0.0.1:8000`).
+5. **Run Frontend:** Open `frontend/index.html` in your browser, select **AI** or **CS**, and ask your question.
 
-
-## Team & Deliverables
-- **Architecture & Diagrams (`KAN-14`, `KAN-15`, `KAN-16`):** Architecture Overview, Component Diagram, Deployment Diagram — *Sara Sameh*
-- **Requirements & State Machine (`KAN-7`, `KAN-8`):** SRS & Document State Machine — *Warda Gamal*
-- **Data & Scope (`KAN-4`, `KAN-5`, `KAN-6`):** Project Overview, Initial Entities, ERD & Schema — *Khaled Assem*
-- **Use Cases & Sequence (`KAN-9`, `KAN-10`, `KAN-11`):** Actors, Use Case Specifications, Use Case & Sequence Diagrams — *Noorr Harbii*
-- **Activity Diagrams (`KAN-12`):** Activity Diagrams — *Yara Talat*
-- **Class Diagram (`KAN-13`):** Class Diagram — *Omar Mohamed*
-- **Final Documentation & Consistency Review (`KAN-17`):** Final Documentation & Consistency Review — *Project Team*
+## 👥 Team & Responsibilities
+- **Member 1 (Frontend Developer):** Arabic RTL Chat UI, Department Selector & Fetch API Integration
+- **Member 2 (Backend Developer):** FastAPI Setup, Validation & `/chat` + `/health` Endpoints
+- **Member 3 (Database Developer):** ERD, PostgreSQL, `pgvector` & SQLAlchemy Models
+- **Member 4 (RAG Engineer):** PDF Extraction (`PyMuPDF`), Chunking, Embeddings & Semantic Retrieval
+- **Member 5 (LLM Engineer):** System Prompt Engineering, Arabic Generation & Source Attribution
+- **Member 6 (Integration & Testing):** API Contracts, End-to-End Testing, Docker & Documentation
